@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="dsaTutorApp">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TutorAI — Sign In</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div class="app-shell" ng-view></div>
+
+  <!-- AngularJS 1.8 + ngRoute -->
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.3/angular-route.min.js"></script>
+
+  <!-- App Scripts -->
+  <script src="app.module.js"></script>
+  <script src="app.routes.js"></script>
+  <script src="data/dsa-course.data.js"></script>
+  <script src="services/auth.service.js"></script>
+  <script src="services/auth.interceptor.js"></script>
+  <script src="services/course.service.js"></script>
+  <script src="views/home/home.controller.js"></script>
+  <script src="views/login/login.controller.js"></script>
+  <script src="views/signup/signup.controller.js"></script>
+  <script src="views/dashboard/dashboard.controller.js"></script>
+  <script src="views/chapter/chapter.controller.js"></script>
+</body>
+</html>

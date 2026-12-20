@@ -1,0 +1,262 @@
+<div class="dashboard-page">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <button type="button" class="btn-link back-link" ng-click="vm.backToCourse()">
+        &larr; Course Index
+      </button>
+    </div>
+    <div class="topbar-actions">
+      <span class="phase-badge">{{ vm.module.phaseLabel }}</span>
+      <span class="user-pill">{{ vm.user.username }}</span>
+    </div>
+  </header>
+
+  <main class="reader-main">
+    <!-- LESSON MODE -->
+    <article class="lesson-card" ng-if="!vm.testMode">
+      <header class="lesson-header">
+        <div class="chapter-title-line">
+          <span
+            class="state-badge"
+            ng-class="{
+              'state-progress': vm.chapter.state === 'In Progress',
+              'state-pending': vm.chapter.state === 'Test Pending',
+              'state-completed': vm.chapter.state === 'Completed'
+            }"
+          >
+            {{ vm.chapter.state }}
+          </span>
+          <span class="duration-tag">{{ vm.chapter.duration }}</span>
+        </div>
+        <h1>{{ vm.chapter.title }}</h1>
+        <p class="lesson-summary">{{ vm.chapter.summary }}</p>
+        <div class="topic-tags">
+          <span class="topic-tag" ng-repeat="t in vm.chapter.topics track by $index">{{ t }}</span>
+        </div>
+      </header>
+
+      <!-- Learning Objectives (Coursera-style) -->
+      <section class="callout-box callout-objectives" ng-if="vm.chapter.learningObjectives && vm.chapter.learningObjectives.length">
+        <h2 class="callout-title">Learning Objectives</h2>
+        <ul class="callout-list">
+          <li ng-repeat="obj in vm.chapter.learningObjectives track by $index">{{ obj }}</li>
+        </ul>
+      </section>
+
+      <div class="lesson-body">
+        <section class="lesson-section" ng-repeat="sec in vm.chapter.sections track by $index">
+          <h2>{{ sec.heading }}</h2>
+          <p ng-repeat="p in (sec.paragraphs || (sec.body ? [sec.body] : [])) track by $index">{{ p }}</p>
+          <ul ng-if="sec.bullets && sec.bullets.length">
+            <li ng-repeat="b in sec.bullets track by $index">{{ b }}</li>
+          </ul>
+          <div class="worked-example" ng-if="sec.workedExample">
+            <div class="worked-title">Worked Example: {{ sec.workedExample.title }}</div>
+            <p class="worked-body">{{ sec.workedExample.walkthrough }}</p>
+          </div>
+        </section>
+
+        <!-- Complexity Reference Table -->
+        <section class="lesson-section" ng-if="vm.chapter.complexityTable && vm.chapter.complexityTable.length">
+          <h2>Complexity Reference</h2>
+          <div class="table-scroll">
+            <table class="complexity-table">
+              <thead>
+                <tr>
+                  <th>Operation / Algorithm</th>
+                  <th>Best</th>
+                  <th>Average</th>
+                  <th>Worst</th>
+                  <th>Space</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr ng-repeat="row in vm.chapter.complexityTable track by $index">
+                  <td><strong>{{ row.name }}</strong></td>
+                  <td><code>{{ row.best }}</code></td>
+                  <td><code>{{ row.average }}</code></td>
+                  <td><code>{{ row.worst }}</code></td>
+                  <td><code>{{ row.space }}</code></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Code Example -->
+        <section class="code-block-wrap" ng-if="vm.chapter.codeExample">
+          <div class="code-block-header">
+            <span>{{ vm.chapter.codeExample.title }}</span>
+            <span class="code-lang">{{ vm.chapter.codeExample.language }}</span>
+          </div>
+          <pre class="code-block"><code>{{ vm.chapter.codeExample.code }}</code></pre>
+        </section>
+
+        <!-- Real-World Engineering Applications -->
+        <section class="callout-box callout-industry" ng-if="vm.chapter.realWorldApps && vm.chapter.realWorldApps.length">
+          <h2 class="callout-title">Real-World Engineering Connections</h2>
+          <ul class="callout-list">
+            <li ng-repeat="app in vm.chapter.realWorldApps track by $index">{{ app }}</li>
+          </ul>
+        </section>
+
+        <!-- Common Pitfalls & Edge Cases -->
+        <section class="callout-box callout-pitfalls" ng-if="vm.chapter.pitfalls && vm.chapter.pitfalls.length">
+          <h2 class="callout-title">Common Pitfalls &amp; Edge Cases</h2>
+          <ul class="callout-list">
+            <li ng-repeat="pit in vm.chapter.pitfalls track by $index">{{ pit }}</li>
+          </ul>
+        </section>
+
+        <!-- Classic Practice Problems (GeeksforGeeks-style) -->
+        <section class="lesson-section" ng-if="vm.chapter.practiceProblems && vm.chapter.practiceProblems.length">
+          <h2>Recommended Practice Problems</h2>
+          <div class="practice-list">
+            <div class="practice-item" ng-repeat="prob in vm.chapter.practiceProblems track by $index">
+              <div>
+                <strong>{{ prob.title }}</strong>
+                <span class="practice-pattern">{{ prob.pattern }}</span>
+              </div>
+              <span
+                class="diff-badge"
+                ng-class="{
+                  'diff-easy': prob.difficulty === 'Easy',
+                  'diff-medium': prob.difficulty === 'Medium',
+                  'diff-hard': prob.difficulty === 'Hard'
+                }"
+              >
+                {{ prob.difficulty }}
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Study References (Coursera & GeeksforGeeks) -->
+        <section class="coursera-ref" ng-if="vm.chapter.courseraRef || vm.chapter.gfgRef">
+          <span class="eyebrow">STUDY REFERENCES (COURSERA &amp; GEEKSFORGEEKS)</span>
+          <p ng-if="vm.chapter.courseraRef">{{ vm.chapter.courseraRef }}</p>
+          <p ng-if="vm.chapter.gfgRef">
+            <strong>GeeksforGeeks:</strong> {{ vm.chapter.gfgRef }}
+            (<a href="https://www.geeksforgeeks.org/dsa/dsa-tutorial-learn-data-structures-and-algorithms/" target="_blank" rel="noopener noreferrer" class="ref-link">DSA Tutorial</a>)
+          </p>
+        </section>
+      </div>
+
+      <footer class="lesson-footer">
+        <button
+          type="button"
+          class="btn-secondary"
+          ng-if="!vm.chapter.chapterRead"
+          ng-click="vm.markAsRead()"
+        >
+          Mark as Read
+        </button>
+        <span class="read-confirmed" ng-if="vm.chapter.chapterRead">
+          ✓ Marked as Read
+        </span>
+
+        <button type="button" class="btn-primary btn-inline" ng-click="vm.startTest()">
+          {{ vm.chapter.testCompleted ? 'Retake Mastery Check' : 'Take Mastery Check' }}
+        </button>
+      </footer>
+    </article>
+
+    <!-- MASTERY CHECK MODE (hides lesson text) -->
+    <section class="lesson-card" ng-if="vm.testMode">
+      <div ng-if="!vm.testFinished">
+        <header class="quiz-header">
+          <div>
+            <span class="eyebrow">MASTERY CHECK · {{ vm.chapter.title }}</span>
+            <h2>
+              Question {{ vm.currentQuestionIdx + 1 }} of {{ vm.chapter.questions.length }}
+            </h2>
+          </div>
+          <button type="button" class="btn-secondary btn-sm" ng-click="vm.exitTest()">
+            Back to Lesson
+          </button>
+        </header>
+
+        <div>
+          <p class="quiz-prompt">
+            {{ vm.chapter.questions[vm.currentQuestionIdx].prompt }}
+          </p>
+
+          <div class="quiz-options">
+            <button
+              type="button"
+              class="quiz-option"
+              ng-repeat="opt in vm.chapter.questions[vm.currentQuestionIdx].options track by $index"
+              ng-click="vm.selectOption($index)"
+              ng-class="{
+                'option-selected': vm.selectedOption === $index && !vm.answerSubmitted,
+                'option-correct': vm.answerSubmitted && $index === vm.chapter.questions[vm.currentQuestionIdx].correctIndex,
+                'option-wrong': vm.answerSubmitted && vm.selectedOption === $index && $index !== vm.chapter.questions[vm.currentQuestionIdx].correctIndex
+              }"
+            >
+              <span class="option-letter">{{ ['A', 'B', 'C', 'D'][$index] }}</span>
+              <span>{{ opt }}</span>
+            </button>
+          </div>
+
+          <div
+            class="quiz-feedback"
+            ng-if="vm.answerSubmitted"
+            ng-class="{
+              'feedback-correct': vm.selectedOption === vm.chapter.questions[vm.currentQuestionIdx].correctIndex,
+              'feedback-wrong': vm.selectedOption !== vm.chapter.questions[vm.currentQuestionIdx].correctIndex
+            }"
+          >
+            <strong>
+              {{ vm.selectedOption === vm.chapter.questions[vm.currentQuestionIdx].correctIndex ? 'Correct!' : 'Not quite.' }}
+            </strong>
+            <span>{{ vm.chapter.questions[vm.currentQuestionIdx].explanation }}</span>
+          </div>
+
+          <div class="quiz-actions">
+            <button
+              type="button"
+              class="btn-primary btn-inline"
+              ng-if="!vm.answerSubmitted"
+              ng-disabled="vm.selectedOption === null"
+              ng-click="vm.submitAnswer()"
+            >
+              Submit Answer
+            </button>
+            <button
+              type="button"
+              class="btn-primary btn-inline"
+              ng-if="vm.answerSubmitted"
+              ng-click="vm.nextQuestion()"
+            >
+              {{ vm.currentQuestionIdx + 1 < vm.chapter.questions.length ? 'Next Question' : 'Finish Check' }}
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ SUMMARY -->
+      <div class="quiz-complete" ng-if="vm.testFinished">
+        <span class="status-badge">Chapter Completed</span>
+        <h2>Score: {{ vm.finalScorePct }}%</h2>
+        <p>
+          You answered {{ vm.correctCount }} of {{ vm.chapter.questions.length }} questions correctly.
+          <span ng-if="vm.nextChapterId">The next chapter is now unlocked!</span>
+          <span ng-if="!vm.nextChapterId">You have completed the final chapter of the roadmap!</span>
+        </p>
+        <div class="quiz-complete-actions">
+          <button type="button" class="btn-secondary" ng-click="vm.backToCourse()">
+            Back to Course Index
+          </button>
+          <button
+            type="button"
+            class="btn-primary btn-inline"
+            ng-if="vm.nextChapterId"
+            ng-click="vm.goToNextChapter()"
+          >
+            Continue to Next Chapter &rarr;
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>

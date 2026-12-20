@@ -1,0 +1,191 @@
+<div class="home-page">
+  <!-- TOP NAVIGATION -->
+  <header class="topbar home-topbar">
+    <div class="topbar-brand">
+      <span class="brand-symbol">&lt;/&gt;</span>
+      <span>TutorAI</span>
+    </div>
+
+    <nav class="home-nav" aria-label="Primary">
+      <button type="button" class="nav-link" ng-click="vm.scrollTo('app-details')">About</button>
+      <button type="button" class="nav-link" ng-click="vm.scrollTo('course-index')">Curriculum</button>
+      <button type="button" class="nav-link" ng-click="vm.scrollTo('milestones')">Milestones</button>
+      <button type="button" class="nav-link" ng-click="vm.scrollTo('faq')">FAQ</button>
+    </nav>
+
+    <div class="topbar-actions">
+      <a href="#/login" class="btn-secondary btn-sm" ng-if="!vm.isAuthenticated">Sign In</a>
+      <button type="button" class="btn-primary btn-sm btn-inline" ng-if="!vm.isAuthenticated" ng-click="vm.enrollNow()">
+        Enroll Now
+      </button>
+      <a href="#/dashboard" class="btn-primary btn-sm btn-inline" ng-if="vm.isAuthenticated">
+        Go to Course
+      </a>
+      <button type="button" class="btn-secondary btn-sm" ng-if="vm.isAuthenticated" ng-click="vm.logout()">
+        Sign Out
+      </button>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <!-- HERO -->
+    <section class="home-hero">
+      <div class="hero-content">
+        <span class="eyebrow">PATTERN-FIRST DSA MASTERY PLATFORM</span>
+        <h1 class="hero-title">Master Data Structures &amp; Algorithms for Real Engineering</h1>
+        <p class="hero-subtitle">
+          Skip beginner syntax drills. TutorAI guides working developers through complexity trade-offs,
+          high-return algorithmic patterns, and interactive mastery checks across a structured 10-week roadmap.
+        </p>
+
+        <div class="hero-actions">
+          <button type="button" class="btn-primary btn-hero" ng-click="vm.enrollNow()">
+            <span ng-if="!vm.isAuthenticated">Enroll in Course — Free</span>
+            <span ng-if="vm.isAuthenticated && !vm.isEnrolled">Enroll &amp; Start Learning</span>
+            <span ng-if="vm.isAuthenticated && vm.isEnrolled">Continue Learning &rarr;</span>
+          </button>
+          <a href="#/login" class="btn-secondary btn-hero-secondary" ng-if="!vm.isAuthenticated">
+            Sign In (Demo: admin / admin)
+          </a>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-item">
+            <span class="stat-value">5</span>
+            <span class="stat-label">Modules</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">14</span>
+            <span class="stat-label">Chapters</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-value">10 wks</span>
+            <span class="stat-label">Guided Pace</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- APP DETAILS -->
+    <section id="app-details" class="home-section">
+      <div class="section-header">
+        <span class="eyebrow">WHY TUTORAI</span>
+        <h2>Built for Developers, Not Beginners</h2>
+        <p>Focused on production trade-offs, system internals, and pattern recognition.</p>
+      </div>
+
+      <div class="feature-grid">
+        <article class="feature-card">
+          <div class="feature-icon">01</div>
+          <h3>Pattern-First Curriculum</h3>
+          <p>Jump straight into Two Pointers, Sliding Window, Binary Search on Answer, Graphs, and DP without wasting weeks on loops or basic syntax.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">02</div>
+          <h3>Sequential Mastery Gating</h3>
+          <p>Read each chapter, mark it complete, and pass the interactive Mastery Check to unlock the next topic and grow your Overall Skill %.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">03</div>
+          <h3>Real Engineering Context</h3>
+          <p>Connect every structure to real systems: B+ trees in database indexes, LRU caches, Kahn’s topological sort in build pipelines, and K-way merges.</p>
+        </article>
+        <article class="feature-card">
+          <div class="feature-icon">04</div>
+          <h3>Coursera-Grade Depth</h3>
+          <p>Includes formal learning objectives, worked dry-run examples, complexity comparison tables, pitfalls, and edge-case checklists.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- COURSE DETAILS & MODULE INDEX -->
+    <section id="course-index" class="home-section">
+      <div class="section-header">
+        <span class="eyebrow">COURSE SYLLABUS</span>
+        <h2>Course Modules &amp; Chapter Index</h2>
+        <p>Explore all 5 modules and 14 chapters before you enroll.</p>
+      </div>
+
+      <div class="syllabus-list">
+        <article class="syllabus-card" ng-repeat="mod in vm.course.modules track by mod.id">
+          <button type="button" class="syllabus-header" ng-click="vm.toggleModule(mod.id)">
+            <div class="syllabus-header-left">
+              <span class="phase-badge">{{ mod.phaseLabel }}</span>
+              <h3>{{ mod.title }}</h3>
+              <p>{{ mod.description }}</p>
+            </div>
+            <div class="syllabus-header-right">
+              <span class="module-count">{{ mod.chapters.length }} chapters</span>
+              <span class="chevron">{{ vm.expandedModules[mod.id] ? '−' : '+' }}</span>
+            </div>
+          </button>
+
+          <div class="syllabus-chapters" ng-if="vm.expandedModules[mod.id]">
+            <div class="syllabus-chapter-item" ng-repeat="ch in mod.chapters track by ch.id">
+              <div class="syllabus-ch-main">
+                <strong>{{ ch.title }}</strong>
+                <span class="duration-tag">{{ ch.duration }}</span>
+                <p>{{ ch.summary }}</p>
+              </div>
+              <div class="topic-tags">
+                <span class="topic-tag" ng-repeat="t in ch.topics track by $index">{{ t }}</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- MILESTONES -->
+    <section id="milestones" class="home-section">
+      <div class="section-header">
+        <span class="eyebrow">10-WEEK ROADMAP</span>
+        <h2>Learning Milestones</h2>
+        <p>A structured progression from complexity fundamentals to dynamic programming.</p>
+      </div>
+
+      <div class="milestone-grid">
+        <article class="milestone-card" ng-repeat="m in vm.milestones track by m.step">
+          <div class="milestone-top">
+            <span class="milestone-step">Milestone {{ m.step }}</span>
+            <span class="milestone-time">{{ m.timeframe }}</span>
+          </div>
+          <h3>{{ m.title }}</h3>
+          <p>{{ m.summary }}</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="home-section">
+      <div class="section-header">
+        <span class="eyebrow">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+        <p>Everything you need to know about enrolling and learning with TutorAI.</p>
+      </div>
+
+      <div class="faq-list">
+        <div class="faq-item" ng-repeat="item in vm.faqs track by $index">
+          <button type="button" class="faq-question" ng-click="vm.toggleFaq($index)">
+            <span>{{ item.q }}</span>
+            <span class="chevron">{{ vm.openFaqIndex === $index ? '−' : '+' }}</span>
+          </button>
+          <div class="faq-answer" ng-if="vm.openFaqIndex === $index">
+            <p>{{ item.a }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM ENROLL CTA -->
+    <section class="home-cta-banner">
+      <div>
+        <h2>Ready to level up your DSA mastery?</h2>
+        <p>Enroll in seconds and start Module 1: Asymptotic Analysis &amp; Runtimes right away.</p>
+      </div>
+      <button type="button" class="btn-primary btn-hero" ng-click="vm.enrollNow()">
+        {{ vm.isAuthenticated ? 'Go to Course Index' : 'Enroll Now' }}
+      </button>
+    </section>
+  </main>
+</div>

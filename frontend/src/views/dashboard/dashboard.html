@@ -1,0 +1,109 @@
+<div class="dashboard-page">
+  <header class="topbar">
+    <div class="topbar-brand">
+      <span class="brand-symbol">&lt;/&gt;</span>
+      <span>TutorAI</span>
+    </div>
+    <div class="topbar-actions">
+      <a href="#/home" class="btn-secondary btn-sm">Home</a>
+      <span class="skill-pill">Skill: <strong>{{ vm.course.overallSkillPct }}%</strong></span>
+      <span class="user-pill">Signed in as <strong>{{ vm.user.username }}</strong></span>
+      <button type="button" class="btn-secondary" ng-click="vm.logout()">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="course-main">
+    <section class="course-hero">
+      <div class="course-hero-top">
+        <div>
+          <span class="eyebrow">DSA CURRICULUM</span>
+          <h1>{{ vm.course.title }}</h1>
+          <p class="course-subtitle">{{ vm.course.subtitle }}</p>
+        </div>
+        <div class="course-hero-controls">
+          <button type="button" class="btn-secondary btn-sm" ng-click="vm.unlockAll()">
+            Unlock All (Preview)
+          </button>
+          <button type="button" class="btn-secondary btn-sm" ng-click="vm.resetProgress()">
+            Reset Progress
+          </button>
+        </div>
+      </div>
+
+      <div class="progress-summary">
+        <div class="progress-meta">
+          <span>{{ vm.course.completedChapters }} of {{ vm.course.totalChapters }} chapters completed</span>
+          <span>Overall Skill: <strong>{{ vm.course.overallSkillPct }}%</strong></span>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuenow="{{ vm.course.overallSkillPct }}" aria-valuemin="0" aria-valuemax="100">
+          <div class="progress-fill" ng-style="{ width: vm.course.overallSkillPct + '%' }"></div>
+        </div>
+        <p class="cadence-tip">{{ vm.course.cadenceTip }}</p>
+      </div>
+    </section>
+
+    <section class="module-list">
+      <article class="module-card" ng-repeat="mod in vm.course.modules track by mod.id">
+        <header class="module-header">
+          <div>
+            <span class="phase-badge">{{ mod.phaseLabel }}</span>
+            <h2 class="module-title">{{ mod.title }}</h2>
+            <p class="module-desc">{{ mod.description }}</p>
+          </div>
+          <div class="module-stats">
+            <span class="module-count">{{ mod.completedCount }} / {{ mod.totalCount }} done</span>
+            <span class="module-score" ng-if="mod.moduleScorePct > 0">Avg {{ mod.moduleScorePct }}%</span>
+          </div>
+        </header>
+
+        <div class="chapter-list">
+          <div
+            class="chapter-row"
+            ng-repeat="ch in mod.chapters track by ch.id"
+            ng-class="{
+              'chapter-locked': ch.state === 'Locked',
+              'chapter-completed': ch.state === 'Completed'
+            }"
+          >
+            <div class="chapter-info">
+              <div class="chapter-title-line">
+                <span class="chapter-title">{{ ch.title }}</span>
+                <span
+                  class="state-badge"
+                  ng-class="{
+                    'state-locked': ch.state === 'Locked',
+                    'state-progress': ch.state === 'In Progress',
+                    'state-pending': ch.state === 'Test Pending',
+                    'state-completed': ch.state === 'Completed'
+                  }"
+                >
+                  {{ ch.state }}
+                </span>
+                <span class="score-badge" ng-if="ch.testCompleted">Best: {{ ch.bestScorePct }}%</span>
+              </div>
+              <p class="chapter-summary">{{ ch.summary }}</p>
+              <div class="topic-tags">
+                <span class="topic-tag" ng-repeat="t in ch.topics track by $index">{{ t }}</span>
+                <span class="duration-tag">{{ ch.duration }}</span>
+              </div>
+            </div>
+
+            <div class="chapter-action">
+              <button
+                type="button"
+                class="btn-action"
+                ng-disabled="!ch.isUnlocked"
+                ng-click="vm.openChapter(ch)"
+              >
+                <span ng-if="ch.state === 'Locked'">Locked</span>
+                <span ng-if="ch.state === 'In Progress'">Start Lesson</span>
+                <span ng-if="ch.state === 'Test Pending'">Take Check</span>
+                <span ng-if="ch.state === 'Completed'">Review</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+</div>
